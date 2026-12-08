@@ -34,7 +34,7 @@ import util.UserSession;
 import util.WindowManager;
 
 /**
- * Dashboard utama SIKURSUS Desktop bertema Burgundy sesuai Panduan Praktikum P11.
+ * Dashboard utama SIKURSUS Desktop bertema Burgundy sesuai Panduan Praktikum P11 & UAS I.
  */
 public class DashboardFrame extends JFrame {
 
@@ -196,10 +196,15 @@ public class DashboardFrame extends JFrame {
         miPembayaran.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                JOptionPane.showMessageDialog(DashboardFrame.this,
-                        "Modul Pembayaran sedang dikembangkan pada tahap project berikutnya.");
+                WindowManager.open(PembayaranFrame.class, new Supplier<PembayaranFrame>() {
+                    @Override
+                    public PembayaranFrame get() {
+                        return new PembayaranFrame();
+                    }
+                });
             }
         });
+
         menuTransaksi.add(miPendaftaran);
         menuTransaksi.add(miPembayaran);
 
@@ -289,6 +294,28 @@ public class DashboardFrame extends JFrame {
         lblRole.setFont(ThemeBurgundy.FONT_BADGE);
         lblRole.setBorder(BorderFactory.createEmptyBorder(4, 8, 4, 8));
 
+        JButton btnProfil = new JButton("Profil Saya");
+        btnProfil.setFont(ThemeBurgundy.FONT_SMALL);
+        btnProfil.setBackground(ThemeBurgundy.BURGUNDY_SOFT_BG);
+        btnProfil.setForeground(ThemeBurgundy.BURGUNDY_PRIMARY);
+        btnProfil.setFocusPainted(false);
+        btnProfil.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btnProfil.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(ThemeBurgundy.BURGUNDY_PRIMARY, 1),
+                BorderFactory.createEmptyBorder(4, 12, 4, 12)
+        ));
+        btnProfil.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                WindowManager.open(ProfilSayaFrame.class, new Supplier<ProfilSayaFrame>() {
+                    @Override
+                    public ProfilSayaFrame get() {
+                        return new ProfilSayaFrame(DashboardFrame.this);
+                    }
+                });
+            }
+        });
+
         JButton btnLogout = new JButton("Logout");
         btnLogout.setFont(ThemeBurgundy.FONT_SMALL);
         btnLogout.setBackground(ThemeBurgundy.BG_WHITE);
@@ -309,6 +336,7 @@ public class DashboardFrame extends JFrame {
         right.add(lblUserTitle);
         right.add(lblUser);
         right.add(lblRole);
+        right.add(btnProfil);
         right.add(btnLogout);
 
         header.add(left, BorderLayout.WEST);

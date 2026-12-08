@@ -1,7 +1,7 @@
 package model;
 
 /**
- * Model entitas User sesuai Panduan Praktikum PBO Pertemuan 11.
+ * Model entitas User untuk SIKURSUS Desktop (kompatibel dengan Pertemuan 11 & UAS I).
  */
 public class User {
 
@@ -10,11 +10,27 @@ public class User {
     private final String role;
     private final boolean aktif;
 
+    private String namaLengkap;
+    private String email;
+    private String noHp;
+    private String fotoProfil;
+
+    // Constructor lama (tetap dipertahankan agar kode Pertemuan 11/12 tidak error)
     public User(int idUser, String username, String role, boolean aktif) {
+        this(idUser, username, role, aktif, null, null, null, null);
+    }
+
+    // Constructor lengkap untuk data profil dari database
+    public User(int idUser, String username, String role, boolean aktif,
+                String namaLengkap, String email, String noHp, String fotoProfil) {
         this.idUser = idUser;
         this.username = username;
         this.role = role;
         this.aktif = aktif;
+        this.namaLengkap = namaLengkap;
+        this.email = email;
+        this.noHp = noHp;
+        this.fotoProfil = fotoProfil;
     }
 
     public int getIdUser() {
@@ -35,5 +51,41 @@ public class User {
 
     public boolean isAdmin() {
         return "ADMIN".equalsIgnoreCase(role);
+    }
+
+    public String getStatusAkunLabel() {
+        return aktif ? "AKTIF" : "NONAKTIF";
+    }
+
+    public String getNamaLengkap() {
+        return namaLengkap;
+    }
+
+    public void setNamaLengkap(String namaLengkap) {
+        this.namaLengkap = namaLengkap;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getNoHp() {
+        return noHp;
+    }
+
+    public void setNoHp(String noHp) {
+        this.noHp = noHp;
+    }
+
+    public String getFotoProfil() {
+        return fotoProfil;
+    }
+
+    public void setFotoProfil(String fotoProfil) {
+        this.fotoProfil = fotoProfil;
     }
 }
